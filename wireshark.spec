@@ -1,10 +1,12 @@
 %define Werror_cflags -Wno-error=unreachable-code
 #global optflags %{optflags} -Wno-error=unreachable-code
 
-# 4.7 resets the three shared-library SONAMEs to 0.
-%define	major		0
-%define wiretapmajor	0
-%define wsutilmajor	0
+# 5.0 sets the shared-library SONAMEs to 20, 17 and 18.
+# 4.7 had reset them to 0. The library package names stay unversioned,
+# so the %rename lines below still point at the pre-4.7 packages.
+%define	major		20
+%define wiretapmajor	17
+%define wsutilmajor	18
 %define oldlibname	%mklibname wireshark 16
 %define libname		%mklibname wireshark
 %define oldlibwiretap	%mklibname wiretap 13
@@ -15,7 +17,7 @@
 
 Summary:	Network traffic analyzer
 Name:		wireshark
-Version:	4.7.4
+Version:	5.0.0
 Release:	1
 License:	GPLv2+ and GPLv3
 Group:		Monitoring
@@ -64,6 +66,8 @@ BuildRequires:	lua-devel
 BuildRequires:	pkgconfig(libcares)
 BuildRequires:	pkgconfig(libgcrypt)
 BuildRequires:	pkgconfig(libnghttp2)
+BuildRequires:	pkgconfig(libnghttp3)
+BuildRequires:	pkgconfig(libzstd)
 BuildRequires:	pkgconfig(libnl-3.0)
 BuildRequires:	pkgconfig(libmaxminddb)
 BuildRequires:	pkgconfig(libssh)

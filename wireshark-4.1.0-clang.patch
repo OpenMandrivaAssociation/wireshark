@@ -1,7 +1,7 @@
-diff -up wireshark-4.3.0-build/wireshark-4.3.0/ui/qt/about_dialog.cpp.1~ wireshark-4.3.0-build/wireshark-4.3.0/ui/qt/about_dialog.cpp
---- wireshark-4.3.0-build/wireshark-4.3.0/ui/qt/about_dialog.cpp.1~	2024-07-17 22:58:48.000000000 +0200
-+++ wireshark-4.3.0-build/wireshark-4.3.0/ui/qt/about_dialog.cpp	2024-07-18 15:11:08.188797605 +0200
-@@ -491,12 +491,12 @@ void AboutDialog::updateWiresharkText()
+diff -ruN a/wireshark-5.0.0/ui/qt/about_dialog.cpp b/wireshark-5.0.0/ui/qt/about_dialog.cpp
+--- a/wireshark-5.0.0/ui/qt/about_dialog.cpp	2026-12-02 19:07:49.000000000 +0100
++++ b/wireshark-5.0.0/ui/qt/about_dialog.cpp	2026-12-03 19:51:26.291635650 +0100
+@@ -475,12 +475,12 @@
       * conversions from QByteArray to QString at -O2 and higher due to
       * computing a branch that will never be taken.
       */
@@ -9,17 +9,17 @@ diff -up wireshark-4.3.0-build/wireshark-4.3.0/ui/qt/about_dialog.cpp.1~ wiresha
 +#if WS_IS_AT_LEAST_GNUC_VERSION(12,1) && !defined(__clang__)
  DIAG_OFF(stringop-overread)
  #endif
-     clipboardInfo += gstring_free_to_qbytearray(get_compiled_version_info(gather_wireshark_qt_compiled_info)) + "\n";
-     clipboardInfo += gstring_free_to_qbytearray(get_runtime_version_info(gather_wireshark_runtime_info)) + "\n";
+     clipboardInfo += gstring_free_to_qbytearray(get_compiled_version_info(gather_application_qt_compiled_info)) + "\n";
+     clipboardInfo += gstring_free_to_qbytearray(get_runtime_version_info(gather_application_runtime_info)) + "\n";
 -#if WS_IS_AT_LEAST_GNUC_VERSION(12,1)
 +#if WS_IS_AT_LEAST_GNUC_VERSION(12,1) && !defined(__clang__)
  DIAG_ON(stringop-overread)
  #endif
  }
-diff -up wireshark-4.3.0-build/wireshark-4.3.0/ui/qt/follow_stream_dialog.cpp.1~ wireshark-4.3.0-build/wireshark-4.3.0/ui/qt/follow_stream_dialog.cpp
---- wireshark-4.3.0-build/wireshark-4.3.0/ui/qt/follow_stream_dialog.cpp.1~	2024-07-17 22:58:48.000000000 +0200
-+++ wireshark-4.3.0-build/wireshark-4.3.0/ui/qt/follow_stream_dialog.cpp	2024-07-18 15:11:08.188797605 +0200
-@@ -914,11 +914,11 @@ void FollowStreamDialog::showBuffer(QByt
+diff -ruN a/wireshark-5.0.0/ui/qt/follow_stream_dialog.cpp b/wireshark-5.0.0/ui/qt/follow_stream_dialog.cpp
+--- a/wireshark-5.0.0/ui/qt/follow_stream_dialog.cpp	2026-12-02 19:07:49.000000000 +0100
++++ b/wireshark-5.0.0/ui/qt/follow_stream_dialog.cpp	2026-12-03 19:51:26.292390030 +0100
+@@ -925,11 +925,11 @@
               * conversions from QByteArray to QString at -O2 and higher due to
               * computing a branch that will never be taken.
               */
@@ -33,9 +33,9 @@ diff -up wireshark-4.3.0-build/wireshark-4.3.0/ui/qt/follow_stream_dialog.cpp.1~
  DIAG_ON(stringop-overread)
  #endif
  
-diff -up wireshark-4.3.0-build/wireshark-4.3.0/ui/qt/interface_toolbar.cpp.1~ wireshark-4.3.0-build/wireshark-4.3.0/ui/qt/interface_toolbar.cpp
---- wireshark-4.3.0-build/wireshark-4.3.0/ui/qt/interface_toolbar.cpp.1~	2024-07-17 22:58:48.000000000 +0200
-+++ wireshark-4.3.0-build/wireshark-4.3.0/ui/qt/interface_toolbar.cpp	2024-07-18 15:11:08.188797605 +0200
+diff -ruN a/wireshark-5.0.0/ui/qt/interface_toolbar.cpp b/wireshark-5.0.0/ui/qt/interface_toolbar.cpp
+--- a/wireshark-5.0.0/ui/qt/interface_toolbar.cpp	2026-12-02 19:07:49.000000000 +0100
++++ b/wireshark-5.0.0/ui/qt/interface_toolbar.cpp	2026-12-03 19:51:26.292875076 +0100
 @@ -13,14 +13,14 @@
  
  #include <ws_diag_control.h>
@@ -53,10 +53,24 @@ diff -up wireshark-4.3.0-build/wireshark-4.3.0/ui/qt/interface_toolbar.cpp.1~ wi
  DIAG_ON(stringop-overflow)
  #if WS_IS_AT_LEAST_GNUC_VERSION(13,0)
  DIAG_ON(restrict)
-diff -up wireshark-4.3.0-build/wireshark-4.3.0/ui/qt/show_packet_bytes_dialog.cpp.1~ wireshark-4.3.0-build/wireshark-4.3.0/ui/qt/show_packet_bytes_dialog.cpp
---- wireshark-4.3.0-build/wireshark-4.3.0/ui/qt/show_packet_bytes_dialog.cpp.1~	2024-07-17 22:58:48.000000000 +0200
-+++ wireshark-4.3.0-build/wireshark-4.3.0/ui/qt/show_packet_bytes_dialog.cpp	2024-07-18 15:11:08.188797605 +0200
-@@ -896,11 +896,11 @@ void ShowPacketBytesDialog::updatePacket
+@@ -521,11 +521,11 @@
+             {
+                 interface_[ifname].log_dialog[num]->appendText(payload);
+             }
+-#if WS_IS_AT_LEAST_GNUC_VERSION(12,1)
++#if WS_IS_AT_LEAST_GNUC_VERSION(12,1) && !defined(__clang__)
+             DIAG_OFF(stringop-overread)
+ #endif
+             interface_[ifname].log_text[num].append(payload);
+-#if WS_IS_AT_LEAST_GNUC_VERSION(12,1)
++#if WS_IS_AT_LEAST_GNUC_VERSION(12,1) && !defined(__clang__)
+             DIAG_ON(stringop-overread)
+ #endif
+         }
+diff -ruN a/wireshark-5.0.0/ui/qt/show_packet_bytes_dialog.cpp b/wireshark-5.0.0/ui/qt/show_packet_bytes_dialog.cpp
+--- a/wireshark-5.0.0/ui/qt/show_packet_bytes_dialog.cpp	2026-12-02 19:07:49.000000000 +0100
++++ b/wireshark-5.0.0/ui/qt/show_packet_bytes_dialog.cpp	2026-12-03 19:51:26.293358062 +0100
+@@ -928,11 +928,11 @@
               * conversions from QByteArray to QString at -O2 and higher due to
               * computing a branch that will never be taken.
               */
@@ -70,10 +84,10 @@ diff -up wireshark-4.3.0-build/wireshark-4.3.0/ui/qt/show_packet_bytes_dialog.cp
  DIAG_ON(stringop-overread)
  #endif
          }
-diff -up wireshark-4.3.0-build/wireshark-4.3.0/ui/qt/utils/data_printer.cpp.1~ wireshark-4.3.0-build/wireshark-4.3.0/ui/qt/utils/data_printer.cpp
---- wireshark-4.3.0-build/wireshark-4.3.0/ui/qt/utils/data_printer.cpp.1~	2024-07-18 15:11:08.188797605 +0200
-+++ wireshark-4.3.0-build/wireshark-4.3.0/ui/qt/utils/data_printer.cpp	2024-07-18 15:12:05.901286453 +0200
-@@ -104,11 +104,11 @@ void DataPrinter::toClipboard(DataPrinte
+diff -ruN a/wireshark-5.0.0/ui/qt/utils/data_printer.cpp b/wireshark-5.0.0/ui/qt/utils/data_printer.cpp
+--- a/wireshark-5.0.0/ui/qt/utils/data_printer.cpp	2026-12-02 19:07:49.000000000 +0100
++++ b/wireshark-5.0.0/ui/qt/utils/data_printer.cpp	2026-12-03 19:51:26.295324408 +0100
+@@ -104,11 +104,11 @@
          break;
      case DP_UTF8Text:
          // This automatically compensates for invalid UTF-8 in the input
@@ -87,27 +101,7 @@ diff -up wireshark-4.3.0-build/wireshark-4.3.0/ui/qt/utils/data_printer.cpp.1~ w
  DIAG_ON(stringop-overread)
  #endif
          break;
-diff -up wireshark-4.3.0-build/wireshark-4.3.0/ui/qt/wireshark_main_window_slots.cpp.1~ wireshark-4.3.0-build/wireshark-4.3.0/ui/qt/wireshark_main_window_slots.cpp
---- wireshark-4.3.0-build/wireshark-4.3.0/ui/qt/wireshark_main_window_slots.cpp.1~	2024-07-17 22:58:48.000000000 +0200
-+++ wireshark-4.3.0-build/wireshark-4.3.0/ui/qt/wireshark_main_window_slots.cpp	2024-07-18 15:11:08.192797639 +0200
-@@ -947,11 +947,11 @@ void WiresharkMainWindow::startCapture(Q
-                      * even though the isEmpty() check guarantees that
-                      * filter_ba.constData() is never NULL or empty.
-                      */
--#if WS_IS_AT_LEAST_GNUC_VERSION(12,1)
-+#if WS_IS_AT_LEAST_GNUC_VERSION(12,1) && !defined(__clang__)
- DIAG_OFF(stringop-overread)
- #endif
-                     if (strcmp(interface_opts->cfilter, filter_ba.constData()) != 0) {
--#if WS_IS_AT_LEAST_GNUC_VERSION(12,1)
-+#if WS_IS_AT_LEAST_GNUC_VERSION(12,1) && !defined(__clang__)
- DIAG_ON(stringop-overread)
- #endif
-                         /* No, so not all selected interfaces have the same capture
-diff -up wireshark-4.3.0-build/wireshark-4.3.0/ui/qt/utils/data_printer.cpp.omv~ wireshark-4.3.0-build/wireshark-4.3.0/ui/qt/utils/data_printer.cpp
---- wireshark-4.3.0-build/wireshark-4.3.0/ui/qt/utils/data_printer.cpp.omv~	2024-07-18 15:26:21.113899294 +0200
-+++ wireshark-4.3.0-build/wireshark-4.3.0/ui/qt/utils/data_printer.cpp	2024-07-18 15:26:34.506150004 +0200
-@@ -122,11 +122,11 @@ DIAG_ON(stringop-overread)
+@@ -122,11 +122,11 @@
          }
          break;
      case DP_Base64:
@@ -121,3 +115,20 @@ diff -up wireshark-4.3.0-build/wireshark-4.3.0/ui/qt/utils/data_printer.cpp.omv~
  DIAG_ON(stringop-overread)
  #endif
          break;
+diff -ruN a/wireshark-5.0.0/ui/qt/wireshark_main_window_slots.cpp b/wireshark-5.0.0/ui/qt/wireshark_main_window_slots.cpp
+--- a/wireshark-5.0.0/ui/qt/wireshark_main_window_slots.cpp	2026-12-02 19:07:49.000000000 +0100
++++ b/wireshark-5.0.0/ui/qt/wireshark_main_window_slots.cpp	2026-12-03 19:51:26.294564168 +0100
+@@ -970,11 +970,11 @@
+                      * even though the isEmpty() check guarantees that
+                      * filter_ba.constData() is never NULL or empty.
+                      */
+-#if WS_IS_AT_LEAST_GNUC_VERSION(12,1)
++#if WS_IS_AT_LEAST_GNUC_VERSION(12,1) && !defined(__clang__)
+ DIAG_OFF(stringop-overread)
+ #endif
+                     if (strcmp(interface_opts->cfilter, filter_ba.constData()) != 0) {
+-#if WS_IS_AT_LEAST_GNUC_VERSION(12,1)
++#if WS_IS_AT_LEAST_GNUC_VERSION(12,1) && !defined(__clang__)
+ DIAG_ON(stringop-overread)
+ #endif
+                         /* No, so not all selected interfaces have the same capture
