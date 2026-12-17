@@ -17,12 +17,12 @@
 
 Summary:	Network traffic analyzer
 Name:		wireshark
-Version:	5.0.0
+Version:	5.0.1
 Release:	1
 License:	GPLv2+ and GPLv3
 Group:		Monitoring
 URL:		https://www.wireshark.org
-Source0:	https://www.wireshark.org/download/src/%{name}-%{version}.tar.xz
+Source0:	https://www.wireshark.org/download/src/all-versions/%{name}-%{version}.tar.xz
 Source1:	wireshark.sysusers
 Source2:	99-usbmon.rules
 Patch0:		wireshark-4.1.0-clang.patch
